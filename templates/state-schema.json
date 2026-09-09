@@ -1,0 +1,98 @@
+{
+  "$comment": [
+    "Reference shape for .projectdoc-state.json, written at the project root.",
+    "This file is COMMITTED so a fresh clone or a teammate does not re-document",
+    "the entire history from scratch.",
+    "",
+    "SECURITY: this file is repo-controlled. Anything reading it must validate",
+    "before use -- in particular last_documented_commit is interpolated into git",
+    "commands and MUST match ^[0-9a-f]{7,40}$. No string from this file is ever",
+    "echoed into the user's session context; check_staleness.sh prints only",
+    "integers it computed itself."
+  ],
+  "schema_version": 1,
+  "generator": "project-doc",
+  "last_documented_commit": "0000000000000000000000000000000000000000",
+  "last_documented_commit_date": "2026-01-01T00:00:00Z",
+  "last_run_at": "2026-01-01T00:00:00Z",
+  "last_run_mode": "first-run",
+  "config": {
+    "nudge_commits": 10,
+    "nudge_days": 14,
+    "docs_dir": "docs",
+    "compile_pdf": true,
+    "style": {
+      "no_em_dashes": true,
+      "plain_and_direct": true,
+      "spelling": "british",
+      "date_format": "iso",
+      "digit_grouping": "international"
+    }
+  },
+  "project": {
+    "name": "",
+    "shape": "single | frontend+backend | multi-component | monorepo",
+    "components": [
+      {
+        "name": "",
+        "path": "",
+        "language": "",
+        "role": ""
+      }
+    ],
+    "former_paths": [
+      "$comment: absolute paths this project previously lived at, so session",
+      "transcripts recorded under an old cwd are still found after a move"
+    ]
+  },
+  "regions": {
+    "$comment": "sha256 (first 16 hex) of each generated region's content as written. A mismatch on the next run means the human edited it; the skill then leaves it alone and reports it. `manual: true` means the region is frozen forever.",
+    "part2.security": {
+      "hash": "",
+      "manual": false,
+      "last_written": ""
+    }
+  },
+  "absorbed_sources": {
+    "$comment": "In-repo documents digested into documentation.tex. Recorded so a later run can distinguish 'you deleted a file whose content is already captured' from 'you deleted a file I never read' -- in the second case the content is recovered from git history.",
+    "docs/ARCHITECTURE.md": {
+      "hash": "",
+      "absorbed_into": [
+        "part2.architecture"
+      ],
+      "status": "present | deleted | modified-since",
+      "fully_absorbed": true
+    }
+  },
+  "diagrams": [
+    {
+      "source": "docs/diagrams/architecture.mmd",
+      "rendered": [
+        "pdf",
+        "svg"
+      ],
+      "hash": ""
+    }
+  ],
+  "decisions_ledger": {
+    "$comment": "Provenance ids already written into decisions.md, so append-only runs stay idempotent instead of duplicating entries.",
+    "recorded": [
+      "commit:0000000",
+      "session:00000000-0000-0000-0000-000000000000@2026-01-01"
+    ]
+  },
+  "open_todos": [
+    {
+      "id": "part2.apis",
+      "note": "rate limit for the Gemini call not stated anywhere in the source"
+    }
+  ],
+  "last_run_report": {
+    "commits_processed": 0,
+    "transcript_tokens_read": 0,
+    "regions_written": 0,
+    "regions_skipped_manual": 0,
+    "secrets_blocked": 0,
+    "pdf_built": false
+  }
+}

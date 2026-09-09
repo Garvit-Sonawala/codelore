@@ -1,0 +1,218 @@
+% =============================================================================
+%  <PROJECT_NAME> - Project Documentation
+%  Generated and maintained by the `project-doc` Claude Code skill.
+%
+%  HOW THIS FILE IS MAINTAINED
+%  ---------------------------
+%  Generated prose lives strictly between region markers:
+%
+%      % >>> projectdoc:begin id=part2.auth
+%      ...machine-written content...
+%      % <<< projectdoc:end id=part2.auth
+%
+%  * Anything OUTSIDE a marked region is yours. The skill never rewrites it.
+%  * To freeze a region so the skill can never touch it again, add `manual`
+%    to its begin marker:   % >>> projectdoc:begin id=part2.auth manual
+%    The skill will then report "new evidence for part2.auth, region frozen"
+%    instead of overwriting your text.
+%  * Region ids are stable across runs. Do not rename them by hand.
+%
+%  BUILD:  latexmk -pdf -norc -no-shell-escape documentation.tex
+%          (-norc is required: latexmk otherwise executes .latexmkrc from the
+%           project directory, which is arbitrary Perl from the repo.)
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}   % max width/height: scale down, never scale up
+\usepackage{array}        % provides \arraybackslash for >{\raggedright...} columns
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{parskip}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+
+% --- Identifier and code styling ---------------------------------------------
+% \code{} is the ONLY sanctioned way to typeset an identifier. Never drop a raw
+% identifier such as user_id into prose: the underscore is a math subscript in
+% LaTeX and will fail the build.
+\newcommand{\code}[1]{\texttt{#1}}
+
+\lstdefinestyle{projectdoc}{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  frame=single,
+  rulecolor=\color{black!25},
+  backgroundcolor=\color{black!3},
+  showstringspaces=false,
+  captionpos=b,
+  literate={\_}{{\_}}1 {\$}{{\$}}1 {\&}{{\&}}1 {\%}{{\%}}1 {\#}{{\#}}1
+}
+\lstset{style=projectdoc}
+
+% --- Diagram helper ----------------------------------------------------------
+% Always used instead of a bare \includegraphics. `max width` scales an
+% oversized diagram down to the text block but leaves a small diagram at its
+% natural size rather than upscaling it into a blurry slab.
+\newcommand{\pdocdiagram}[2]{%
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[max width=\textwidth, max height=0.78\textheight]{#1}
+    \caption{#2}
+    \label{fig:#1}
+  \end{figure}%
+}
+
+% --- Unresolved-evidence marker ----------------------------------------------
+% Rendered visibly so gaps are obvious in the PDF, not just in the source.
+\newcommand{\pdoctodo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+\title{\textbf{<PROJECT_NAME>}\\[0.4em]\large Project Documentation}
+\author{<AUTHORS>}
+\date{Generated <GENERATED_DATE> \\ \small Documented through commit \code{<HEAD_SHORT>}}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+% >>> projectdoc:begin id=abstract
+\begin{abstract}
+\noindent One-paragraph statement of what this system is and what problem it
+solves. Replaced on each run from gathered evidence.
+\end{abstract}
+% <<< projectdoc:end id=abstract
+
+\clearpage
+\tableofcontents
+\clearpage
+
+% #############################################################################
+\part{Conceptual Overview}
+% #############################################################################
+% Audience: a competent reader who knows nothing about this project or its
+% problem domain. After Part I they must be able to read Part II unaided.
+
+\section{What This Application Is}
+% >>> projectdoc:begin id=part1.what
+% <<< projectdoc:end id=part1.what
+
+\section{Why It Was Built}
+% The problem it solves, and the situation that made it worth solving.
+% Primary evidence: decisions.md, session transcripts, deleted design docs.
+% Use them as sources. Never mention them, or the documentation process, in the
+% rendered text: no dates, no commit hashes, no "this run".
+% >>> projectdoc:begin id=part1.why
+% <<< projectdoc:end id=part1.why
+
+\section{Core Idea and Scope}
+% What the system deliberately does and, equally, what it deliberately does not.
+% >>> projectdoc:begin id=part1.scope
+% <<< projectdoc:end id=part1.scope
+
+\section{Glossary of Domain Terms}
+% Every domain-specific term used anywhere in Part II must be defined here,
+% one to three sentences each. Domain terms only -- not general programming
+% vocabulary.
+% >>> projectdoc:begin id=part1.glossary
+\begin{description}[style=nextline,leftmargin=1.2em]
+  \item[\textit{term}] definition.
+\end{description}
+% <<< projectdoc:end id=part1.glossary
+
+% #############################################################################
+\part{Computational and Technical Workflow}
+% #############################################################################
+
+\section{System Architecture}
+% >>> projectdoc:begin id=part2.architecture
+% <<< projectdoc:end id=part2.architecture
+
+\section{Components}
+% One subsection per major component. For a frontend+backend system these are
+% explicit, separate subsections, followed by an interface subsection and a
+% diagram showing how they communicate -- never merged into one narrative.
+% >>> projectdoc:begin id=part2.components
+% <<< projectdoc:end id=part2.components
+
+\section{Data Flow}
+% >>> projectdoc:begin id=part2.dataflow
+% <<< projectdoc:end id=part2.dataflow
+
+\section{Data Model and Storage}
+% Tables/collections, key relationships, migrations, indexing decisions.
+% >>> projectdoc:begin id=part2.datamodel
+% <<< projectdoc:end id=part2.datamodel
+
+\section{APIs and Endpoints}
+% >>> projectdoc:begin id=part2.apis
+% <<< projectdoc:end id=part2.apis
+
+\section{Subsystem Breakdown}
+% The heart of Part II. For each subsystem: what it does, how it does it, which
+% external services/APIs/libraries it calls, and with what concrete parameters
+% (batch sizes, rate limits, retry policy, timeouts, caching). Vague statements
+% such as "handles data fetching" are a defect -- either find the specifics in
+% the source or emit \pdoctodo{}.
+% >>> projectdoc:begin id=part2.subsystems
+% <<< projectdoc:end id=part2.subsystems
+
+% A \section{Validation and Results} (id=part2.validation) is inserted here ONLY
+% when the project has real testing, benchmarking or study work. It is
+% deliberately not part of this template: absent by default, so it has to be
+% earned rather than padded. See SKILL.md.
+
+\section{External Integrations}
+% >>> projectdoc:begin id=part2.integrations
+% <<< projectdoc:end id=part2.integrations
+
+\section{Security Model}
+% Authentication, authorisation, session handling, secret management, transport
+% security, known gaps. Configuration keys are named; values are NEVER recorded.
+% >>> projectdoc:begin id=part2.security
+% <<< projectdoc:end id=part2.security
+
+\section{Deployment and Operational Interface}
+% How it is built, run, hosted, configured; how someone operates it day to day.
+% >>> projectdoc:begin id=part2.deployment
+% <<< projectdoc:end id=part2.deployment
+
+% #############################################################################
+\part{Bibliography and Requirements}
+% #############################################################################
+
+\section{Runtime Dependencies}
+% >>> projectdoc:begin id=part3.dependencies
+% <<< projectdoc:end id=part3.dependencies
+
+\section{Development Dependencies}
+% >>> projectdoc:begin id=part3.devdependencies
+% <<< projectdoc:end id=part3.devdependencies
+
+\section{External Services and APIs}
+% >>> projectdoc:begin id=part3.services
+% <<< projectdoc:end id=part3.services
+
+% `thebibliography` emits its own \section*{References} in the article class,
+% so a \section{References} here produces the heading twice. Use the one the
+% environment provides and add it to the contents by hand.
+\addcontentsline{toc}{section}{References}
+% Plain thebibliography on purpose: biblatex defaults to the biber backend,
+% which is not installed, and a missing backend fails the whole build. If the
+% project already has a references.bib, switch to \bibliography{} + bibtex.
+% >>> projectdoc:begin id=part3.bibliography
+\begin{thebibliography}{99}
+\bibitem{placeholder} Replaced on first run from the dependency manifests and
+  any papers or resources cited in the source.
+\end{thebibliography}
+% <<< projectdoc:end id=part3.bibliography
+
+\end{document}
