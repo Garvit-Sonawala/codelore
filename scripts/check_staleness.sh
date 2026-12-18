@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# check_staleness.sh - SessionStart hook helper for codelore.
+# check_staleness.sh - SessionStart hook helper for backlore.
 #
 # Runs in EVERY Claude Code session, so it is deliberately minimal:
 #   * read-only; never writes, never executes anything from the project
@@ -57,7 +57,7 @@ N_DAYS=$(( (NOW_EPOCH - LAST_EPOCH) / 86400 ))
 
 if [ "$N_COMMITS" -ge "$NUDGE_COMMITS" ] || [ "$N_DAYS" -ge "$NUDGE_DAYS" ]; then
   # Fixed template. Only integers are interpolated. No repo strings.
-  printf 'codelore: documentation is %d commits and %d days behind HEAD. Ask to run /codelore to refresh it.\n' \
+  printf 'backlore: documentation is %d commits and %d days behind HEAD. Ask to run /backlore to refresh it.\n' \
     "$N_COMMITS" "$N_DAYS"
 fi
 exit 0

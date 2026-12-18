@@ -11,7 +11,7 @@
     "integers it computed itself."
   ],
   "schema_version": 1,
-  "generator": "codelore",
+  "generator": "backlore",
   "last_documented_commit": "0000000000000000000000000000000000000000",
   "last_documented_commit_date": "2026-01-01T00:00:00Z",
   "last_run_at": "2026-01-01T00:00:00Z",

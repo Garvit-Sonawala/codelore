@@ -1,9 +1,9 @@
 ---
-name: codelore
-description: Generate and maintain a project's documentation set: a three-part writeup (a PDF built from LaTeX, or plain Markdown when LaTeX is not installed), a scannable GitHub README, a dated decisions log, and Mermaid architecture diagrams, all reconstructed from git history, the source itself, and optionally your Claude Code session transcripts. Use when asked to "update the docs", "document this project", "document this codebase", "I inherited this code, explain it", "generate project documentation", "run codelore", "run project-doc" (its former name), or when a documented project's docs have fallen behind HEAD.
+name: backlore
+description: Generate and maintain a project's documentation set: a three-part writeup (a PDF built from LaTeX, or plain Markdown when LaTeX is not installed), a scannable GitHub README, a dated decisions log, and Mermaid architecture diagrams, all reconstructed from git history, the source itself, and optionally your Claude Code session transcripts. Use when asked to "update the docs", "document this project", "document this codebase", "I inherited this code, explain it", "generate project documentation", "run backlore", "run codelore" or "run project-doc" (its former names), or when a documented project's docs have fallen behind HEAD.
 ---
 
-# codelore
+# backlore
 
 Reconstruct a project's documentation from evidence. The premise: everything
 needed to document a project already exists. It is in the commit history, in
@@ -30,7 +30,7 @@ pushed. Non-negotiables, in short:
 ## 1. When to run
 
 **On explicit request.** "update the docs", "document this project",
-"/codelore", or an equivalent ask.
+"/backlore", or an equivalent ask.
 
 **On a staleness nudge.** `scripts/check_staleness.sh` runs from a `SessionStart`
 hook. If a project has a `.projectdoc-state.json` and HEAD has moved more than

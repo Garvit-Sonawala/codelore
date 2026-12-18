@@ -1,4 +1,4 @@
-# codelore: Mining Session Transcripts
+# backlore: Mining Session Transcripts
 
 **This step is opt-in.** Run it only when `config.use_transcripts` is `true` in
 `.projectdoc-state.json`, which the user sets by answering the first-run

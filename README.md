@@ -1,13 +1,13 @@
-# codelore
+# backlore
 
-Understand a codebase you did not write, or document one you did. codelore is a
+Understand a codebase you did not write, or document one you did. backlore is a
 Claude Code skill that reads a project's git history and source code and writes
 the documentation that never got written: an architecture write-up, a README, a
 dated log of design decisions, and diagrams. It keeps them up to date as the
 project changes.
 
-The skill is called `codelore` everywhere: the folder, the command (`/codelore`)
-and the name Claude Code matches on. Its former name was `project-doc`. Files it
+The skill is called `backlore` everywhere: the folder, the command (`/backlore`)
+and the name Claude Code matches on. Its former names were `project-doc` and `codelore`. Files it
 writes still use the original `projectdoc` names (`.projectdoc-state.json` and
 the `projectdoc:` region markers), so projects documented before the rename keep
 working without any change.
@@ -37,17 +37,17 @@ worked example, including the report you read at the end of a run.
 ## Install
 
 ```bash
-git clone https://github.com/Garvit-Sonawala/codelore ~/.claude/skills/codelore
+git clone https://github.com/Garvit-Sonawala/backlore ~/.claude/skills/backlore
 ```
 
-The folder must be called `codelore`, because that is the skill's name. If you
-got codelore as a zip from a marketplace, unzip it into `~/.claude/skills/` so
-that `~/.claude/skills/codelore/SKILL.md` exists.
+The folder must be called `backlore`, because that is the skill's name. If you
+got backlore as a zip from a marketplace, unzip it into `~/.claude/skills/` so
+that `~/.claude/skills/backlore/SKILL.md` exists.
 
 Then check your machine:
 
 ```bash
-~/.claude/skills/codelore/scripts/doctor.sh
+~/.claude/skills/backlore/scripts/doctor.sh
 ```
 
 ## What it needs
@@ -73,7 +73,7 @@ Open Claude Code in the project and ask:
 
 > document this project
 > update the docs
-> run codelore
+> run backlore
 
 The first run asks one question before it starts: how large the pass is, and
 whether to include your session transcripts (default: no). After that it never
@@ -87,7 +87,7 @@ and a run with nothing new does nothing.
 
 - **Session transcripts are off unless you say yes.** They hold your full typed
   history for a project, which can include pasted credentials and private
-  plans. codelore asks once per project and remembers the answer. With them off,
+  plans. backlore asks once per project and remembers the answer. With them off,
   everything else works.
 - **It never runs your project.** No build, no install, no tests, no dev server.
   It reads files only.
@@ -123,7 +123,7 @@ it on, add:
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/skills/codelore/scripts/check_staleness.sh",
+            "command": "~/.claude/skills/backlore/scripts/check_staleness.sh",
             "timeout": 10
           }
         ]
@@ -137,7 +137,7 @@ The script only reads, needs `jq`, and prints nothing unless the docs are stale.
 
 ## Also documents packages you did not write
 
-Pointed at a third-party library, codelore writes its documentation to a folder
+Pointed at a third-party library, backlore writes its documentation to a folder
 outside the package and never touches the package itself. See section 11 of
 [`SKILL.md`](SKILL.md).
 

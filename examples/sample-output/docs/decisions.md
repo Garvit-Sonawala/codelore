@@ -1,7 +1,7 @@
 # Decisions Log
 
 Running, dated record of design decisions and changes of direction, appended by
-the `codelore` skill. Append-only: existing entries are never rewritten or
+the `backlore` skill. Append-only: existing entries are never rewritten or
 reordered. Dates are the date the decision was actually made, never the date of
 the documentation run.
 

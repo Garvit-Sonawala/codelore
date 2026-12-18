@@ -1,4 +1,4 @@
-# codelore: Security Model
+# backlore: Security Model
 
 This skill reads a large amount of material it did not write, and produces
 files that get **committed and pushed**. That combination is the whole threat

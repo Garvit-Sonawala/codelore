@@ -1,4 +1,4 @@
-# codelore: Diagram Conventions
+# backlore: Diagram Conventions
 
 ## The one-source rule
 

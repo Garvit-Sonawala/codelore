@@ -2,9 +2,10 @@
 
 ## 1.1.0
 
-- **Renamed from `project-doc` to `codelore`.** Folder, skill name and command
-  all change. State files and region markers keep their `projectdoc` names, so
-  existing projects need no migration. "run project-doc" still triggers it.
+- **Renamed from `project-doc` (briefly `codelore`) to `backlore`.** Folder, skill
+  name and command all change. State files and region markers keep their
+  `projectdoc` names, so existing projects need no migration. "run project-doc"
+  and "run codelore" still trigger it.
 - **Markdown mode.** If LaTeX is not installed, the skill writes
   `docs/documentation.md` instead of a PDF. Same three parts, same region
   markers, same checks. A `diagram_sync` check keeps diagram fences identical to

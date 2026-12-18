@@ -1,4 +1,4 @@
-# codelore: what preflight checks, and why
+# backlore: what preflight checks, and why
 
 `scripts/preflight.sh` runs all of these. This file explains each one; you do not
 need to read it to run the sweep, only to understand or extend it.

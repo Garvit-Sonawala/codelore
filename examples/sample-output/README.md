@@ -1,4 +1,4 @@
-> This folder is a worked example of what codelore writes. The project, "Tide",
+> This folder is a worked example of what backlore writes. The project, "Tide",
 > is invented for illustration. Real output is longer and cites real files.
 
 <!-- projectdoc:begin id=readme.title -->

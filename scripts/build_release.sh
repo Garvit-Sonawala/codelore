@@ -3,7 +3,7 @@
 #
 #   build_release.sh [--out <dir>]
 #
-# The zip has one top-level folder, codelore/, with SKILL.md directly inside
+# The zip has one top-level folder, backlore/, with SKILL.md directly inside
 # it. It leaves out git history, the release folder, the listing copy and any
 # editor files. The version comes from the VERSION file.
 set -eu
@@ -25,24 +25,24 @@ case "$VERSION" in ''|*[!0-9.]*) echo "build_release: bad VERSION" >&2; exit 1 ;
 
 # The skill's own name must match the folder name inside the zip.
 NAME=$(sed -n 's/^name:[[:space:]]*//p' "$HERE/SKILL.md" | head -1 | tr -d '[:space:]')
-[ "$NAME" = "codelore" ] || { echo "build_release: SKILL.md name is '$NAME', expected codelore" >&2; exit 1; }
+[ "$NAME" = "backlore" ] || { echo "build_release: SKILL.md name is '$NAME', expected backlore" >&2; exit 1; }
 
-STAGE=$(mktemp -d "${TMPDIR:-/tmp}/codelore-build.XXXXXX")
+STAGE=$(mktemp -d "${TMPDIR:-/tmp}/backlore-build.XXXXXX")
 trap 'rm -rf "$STAGE"' EXIT
-mkdir -p "$STAGE/codelore" "$OUT"
+mkdir -p "$STAGE/backlore" "$OUT"
 
 # Copy everything except what must not ship.
 ( cd "$HERE" && find . -mindepth 1 \
     \( -name .git -o -name release -o -name .DS_Store -o -name LISTING.md \) -prune -o -type f -print ) \
   | while IFS= read -r f; do
-      mkdir -p "$STAGE/codelore/$(dirname "$f")"
-      cp "$HERE/$f" "$STAGE/codelore/$f"
+      mkdir -p "$STAGE/backlore/$(dirname "$f")"
+      cp "$HERE/$f" "$STAGE/backlore/$f"
     done
 
-ZIP="$OUT/codelore-$VERSION.zip"
+ZIP="$OUT/backlore-$VERSION.zip"
 rm -f "$ZIP"
-( cd "$STAGE" && zip -qr "$ZIP" codelore )
+( cd "$STAGE" && zip -qr "$ZIP" backlore )
 
 # Sanity: SKILL.md must sit directly inside the top folder.
-unzip -l "$ZIP" | grep -q ' codelore/SKILL.md$' || { echo "build_release: SKILL.md missing from zip" >&2; exit 1; }
+unzip -l "$ZIP" | grep -q ' backlore/SKILL.md$' || { echo "build_release: SKILL.md missing from zip" >&2; exit 1; }
 echo "BUILT $ZIP ($(du -h "$ZIP" | cut -f1), $(unzip -l "$ZIP" | tail -1 | awk '{print $2}') files)"

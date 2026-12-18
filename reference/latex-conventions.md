@@ -1,4 +1,4 @@
-# codelore: LaTeX Conventions
+# backlore: LaTeX Conventions
 
 ## Escaping (the #1 cause of failed builds)
 
