@@ -35,6 +35,7 @@ Copy `<env example file>` to `<env file>` and fill in:
 <!-- projectdoc:begin id=readme.architecture -->
 ## Architecture
 
+<!-- diagram: architecture -->
 ```mermaid
 <CONTENTS_OF_docs/diagrams/architecture.mmd>
 ```
@@ -44,7 +45,9 @@ Copy `<env example file>` to `<env file>` and fill in:
 ## Full Documentation
 
 For the full write-up, see [`docs/documentation.pdf`](docs/documentation.pdf)
-(source: [`docs/documentation.tex`](docs/documentation.tex)). It covers the
+(source: [`docs/documentation.tex`](docs/documentation.tex)). In Markdown mode,
+link [`docs/documentation.md`](docs/documentation.md) instead and drop the
+source link. It covers the
 domain glossary, the subsystem-by-subsystem breakdown, the data model, the
 security model and the full dependency list.
 Design decisions are logged in [`docs/decisions.md`](docs/decisions.md).

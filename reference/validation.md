@@ -1,4 +1,4 @@
-# project-doc: what preflight checks, and why
+# codelore: what preflight checks, and why
 
 `scripts/preflight.sh` runs all of these. This file explains each one; you do not
 need to read it to run the sweep, only to understand or extend it.
@@ -17,6 +17,17 @@ need to read it to run the sweep, only to understand or extend it.
 | `dates` | more than one date outside `part2.validation` | The title page carries one. Measurement dates inside the validation section are exempt. |
 | `secrets` | `scan_secrets.sh` blocks any written file | Generated docs get committed and pushed. |
 | `package_clean` | an external package was modified | Section 11: the package is read, never written. |
+
+## Two output modes
+
+`preflight.sh` prints `MODE=pdf` or `MODE=markdown` first. In markdown mode
+(`docs/documentation.md`, no LaTeX installed) the checks that need a compiled
+page, `geometry`, `overfull`, `undefined_refs` and `pdf`, are skipped. A
+`diagram_sync` check runs in their place: every `<!-- diagram: name -->` fence
+must be identical to `docs/diagrams/name.mmd`, because in this mode the fence is
+the only copy a reader sees. All other checks run in both modes, and an em dash
+check in markdown mode looks only for the em dash character, since `---` is a
+legal table separator there.
 
 ## Region hashes have one owner
 

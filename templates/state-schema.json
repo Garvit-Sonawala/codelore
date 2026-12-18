@@ -11,7 +11,7 @@
     "integers it computed itself."
   ],
   "schema_version": 1,
-  "generator": "project-doc",
+  "generator": "codelore",
   "last_documented_commit": "0000000000000000000000000000000000000000",
   "last_documented_commit_date": "2026-01-01T00:00:00Z",
   "last_run_at": "2026-01-01T00:00:00Z",
@@ -20,6 +20,8 @@
     "nudge_commits": 10,
     "nudge_days": 14,
     "docs_dir": "docs",
+    "output": "pdf | markdown. Set from scripts/doctor.sh on the first run: pdf if pdflatex and latexmk exist, else markdown.",
+    "use_transcripts": "true | false. Absent until the user answers the first-run question. Default if unanswered: false.",
     "compile_pdf": true,
     "style": {
       "no_em_dashes": true,
@@ -93,6 +95,7 @@
     "regions_written": 0,
     "regions_skipped_manual": 0,
     "secrets_blocked": 0,
-    "pdf_built": false
+    "pdf_built": false,
+    "output_mode": "pdf | markdown"
   }
 }

@@ -56,11 +56,22 @@ report() { # name, status, detail
   [ "$2" = FAIL ] && FAIL=$((FAIL+1))
   return 0
 }
-# LaTeX comments never reach the reader; strip before checking prose rules.
-strip() { sed 's/\\%/\x01/g; s/%.*//; s/\x01/\\%/g' "$1"; }
+# Comments never reach the reader; strip before checking prose rules.
+# LaTeX comments start with %, Markdown comments sit inside <!-- -->.
+strip() {
+  if [ "$MODE" = markdown ]; then sed 's/<!--.*-->//' "$1"
+  else sed 's/\\%/\x01/g; s/%.*//; s/\x01/\\%/g' "$1"; fi
+}
 num() { printf '%s' "${1:-0}" | tr -cd '0-9'; }
 
-[ -f "$TEX" ] || { echo "preflight: no $TEX" >&2; exit 1; }
+# Two output modes. pdf: documentation.tex plus a compiled PDF. markdown:
+# documentation.md only, used when LaTeX is not installed. Same checks, minus
+# the ones that only make sense for a compiled page.
+MD="$DOCS/documentation.md"; MODE=pdf
+if [ ! -f "$TEX" ] && [ -f "$MD" ]; then MODE=markdown; fi
+[ "$MODE" = markdown ] || [ -f "$TEX" ] || { echo "preflight: no $TEX or $MD" >&2; exit 1; }
+DOCFILE="$TEX"; [ "$MODE" = markdown ] && DOCFILE="$MD"
+echo "MODE=$MODE"
 
 # 1. state: region hashes, provenance, diagram freshness
 if out=$("$HERE/verify_state.sh" --root "$ROOT" --docs "$DOCS" 2>&1); then
@@ -70,32 +81,55 @@ else
 fi
 
 # 2. diagram geometry
-g=$("$HERE/render_diagrams.sh" --dir "$DOCS/diagrams" 2>/dev/null | grep -oE 'geometry_warnings=[0-9]+' | cut -d= -f2)
-g=$(num "$g"); [ "${g:-0}" -eq 0 ] && report geometry PASS "0 warnings" || report geometry FAIL "$g unreadable diagram(s)"
+if [ "$MODE" = markdown ]; then
+  report geometry SKIP "markdown mode: GitHub lays diagrams out itself"
+else
+  g=$("$HERE/render_diagrams.sh" --dir "$DOCS/diagrams" 2>/dev/null | grep -oE 'geometry_warnings=[0-9]+' | cut -d= -f2)
+  g=$(num "$g"); [ "${g:-0}" -eq 0 ] && report geometry PASS "0 warnings" || report geometry FAIL "$g unreadable diagram(s)"
+fi
 
 # 3. orphan diagrams
 orph=0
 for f in "$DOCS"/diagrams/*.mmd; do
   [ -e "$f" ] || continue
   n=$(basename "$f" .mmd)
-  grep -q "diagrams/$n.pdf" "$TEX" 2>/dev/null || grep -qr "$n" "$ROOT/README.md" 2>/dev/null || orph=$((orph+1))
+  if [ "$MODE" = markdown ]; then
+    grep -q "<!-- diagram: $n -->" "$MD" 2>/dev/null || grep -q "<!-- diagram: $n -->" "$ROOT/README.md" 2>/dev/null || orph=$((orph+1))
+  else
+    grep -q "diagrams/$n.pdf" "$TEX" 2>/dev/null || grep -qr "$n" "$ROOT/README.md" 2>/dev/null || orph=$((orph+1))
+  fi
 done
 [ "$orph" -eq 0 ] && report orphans PASS || report orphans FAIL "$orph unreferenced diagram(s)"
 
-# 4. overfull boxes actually visible in the margin
-if [ -f "$LOG" ]; then
+# 4. overfull boxes actually visible in the margin (pdf mode only)
+if [ "$MODE" = pdf ] && [ -f "$LOG" ]; then
   ov=$(grep -oE 'Overfull \\hbox \([0-9.]+pt' "$LOG" 2>/dev/null | grep -oE '[0-9.]+' | awk '$1>20{c++} END{print (c+0)}')
   [ "$(num "$ov")" -eq 0 ] && report overfull PASS || report overfull FAIL "$ov over 20pt"
   u=$(num "$(grep -c 'undefined' "$LOG" 2>/dev/null | head -1)")
   [ "${u:-0}" -eq 0 ] && report undefined_refs PASS || report undefined_refs FAIL "$u; page will show ??"
 fi
 
-# 5. pdf built and fresh
-if [ -f "$PDF" ] && [ "$PDF" -nt "$TEX" ]; then report pdf PASS "$(du -h "$PDF" | cut -f1)"
+# 5. pdf built and fresh (pdf mode), or fences in sync with the .mmd files (markdown mode)
+if [ "$MODE" = markdown ]; then
+  drift=$(python3 - "$MD" "$DOCS/diagrams" <<'PYEOF'
+import re, sys, os
+md, ddir = sys.argv[1], sys.argv[2]
+text = open(md, encoding="utf-8").read()
+bad = 0
+for m in re.finditer(r"<!-- diagram: (\S+) -->\s*```mermaid\n(.*?)```", text, re.S):
+    f = os.path.join(ddir, m.group(1) + ".mmd")
+    if not os.path.exists(f) or open(f, encoding="utf-8").read().strip() != m.group(2).strip():
+        bad += 1
+print(bad)
+PYEOF
+)
+  [ "$(num "$drift")" -eq 0 ] && report diagram_sync PASS "fences match the .mmd files" || report diagram_sync FAIL "$drift fence(s) differ from their .mmd"
+elif [ -f "$PDF" ] && [ "$PDF" -nt "$TEX" ]; then report pdf PASS "$(du -h "$PDF" | cut -f1)"
 else report pdf FAIL "missing or older than the .tex"; fi
 
 # 6. style: em dashes in rendered text only
-e=$(num "$(strip "$TEX" | grep -c -- '—\|---')")
+if [ "$MODE" = markdown ]; then e=$(num "$(strip "$DOCFILE" | grep -c -- '—')")
+else e=$(num "$(strip "$DOCFILE" | grep -c -- '—\|---')"); fi
 for f in "$DOCS/decisions.md" "$ROOT/README.md" "$DOCS"/diagrams/*.mmd; do
   [ -f "$f" ] && e=$(( e + $(num "$(grep -c -- '—' "$f" 2>/dev/null | head -1)") ))
 done
@@ -106,17 +140,19 @@ else
 fi
 
 # 7. document scope: no process leaks, no commit hashes, one date
-pl=$(num "$(strip "$TEX" | grep -Eic 'session transcript|this run|this documentation|documentation pass|fully absorbed|partially absorbed|absorbed into|no commit was found|the extractor|scoped to fix|commit history')")
+pl=$(num "$(strip "$DOCFILE" | grep -Eic 'session transcript|this run|this documentation|documentation pass|fully absorbed|partially absorbed|absorbed into|no commit was found|the extractor|scoped to fix|commit history')")
 [ "${pl:-0}" -eq 0 ] && report process_leaks PASS || report process_leaks FAIL "$pl"
-ch=$(num "$(strip "$TEX" | grep -Ec 'commit .code\{[0-9a-f]{7,40}\}')")
+if [ "$MODE" = markdown ]; then ch=$(num "$(strip "$DOCFILE" | grep -Ec 'commit `[0-9a-f]{7,40}`')")
+else ch=$(num "$(strip "$DOCFILE" | grep -Ec 'commit .code\{[0-9a-f]{7,40}\}')"); fi
 [ "${ch:-0}" -eq 0 ] && report commit_hashes PASS || report commit_hashes FAIL "$ch in prose"
-dt=$(sed '/projectdoc:begin id=part2.validation/,/projectdoc:end id=part2.validation/d' "$TEX" \
-     | sed 's/\\%/\x01/g; s/%.*//; s/\x01/\\%/g' | grep -Ec '20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]')
+dt=$(sed '/projectdoc:begin id=part2.validation/,/projectdoc:end id=part2.validation/d' "$DOCFILE" \
+     > "${TMPDIR:-/tmp}/projectdoc-nov.$$" && strip "${TMPDIR:-/tmp}/projectdoc-nov.$$" | grep -Ec '20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]')
+rm -f "${TMPDIR:-/tmp}/projectdoc-nov.$$"
 [ "$(num "$dt")" -le 1 ] && report dates PASS "$dt outside validation" || report dates FAIL "$dt, expected 1"
 
 # 8. secret gate on everything written
 sg=PASS; sgd=""
-for f in "$TEX" "$DOCS/decisions.md" "$ROOT/README.md"; do
+for f in "$DOCFILE" "$DOCS/decisions.md" "$ROOT/README.md"; do
   [ -f "$f" ] || continue
   "$HERE/scan_secrets.sh" --file "$f" --root "${PKG:-$ROOT}" >/dev/null 2>&1 || { sg=FAIL; sgd="$sgd $(basename "$f")"; }
 done
@@ -133,8 +169,10 @@ if [ -n "$PKG" ]; then
 fi
 
 # 10. pages to look at. Rendering is not checking: the caller must read these.
-"$HERE/visual_check.sh" --pdf "$PDF" --out "${TMPDIR:-/tmp}/projectdoc-visual" 2>/dev/null \
-  | grep '^LOOK' | sed 's/^LOOK\t/LOOK                   READ   /' || true
+if [ "$MODE" = pdf ]; then
+  "$HERE/visual_check.sh" --pdf "$PDF" --out "${TMPDIR:-/tmp}/projectdoc-visual" 2>/dev/null \
+    | grep '^LOOK' | sed 's/^LOOK\t/LOOK                   READ   /' || true
+fi
 
 echo
 if [ "$FAIL" -eq 0 ]; then echo "PREFLIGHT=PASS (still read the LOOK pages before reporting)"; exit 0; fi

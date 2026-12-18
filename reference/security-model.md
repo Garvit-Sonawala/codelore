@@ -1,4 +1,4 @@
-# project-doc: Security Model
+# codelore: Security Model
 
 This skill reads a large amount of material it did not write, and produces
 files that get **committed and pushed**. That combination is the whole threat
@@ -129,6 +129,11 @@ Session transcripts are the user's complete typed history for that project and
 may contain pasted credentials, personal matters, and work unrelated to the
 code.
 
+- **Opt-in, per project.** Transcripts are read only after the user answers yes
+  in the first-run pre-flight. The answer is stored as `config.use_transcripts`.
+  Unanswered means no. A `false` is final: never ask again, never read them.
+- If the user changes their mind, they edit `config.use_transcripts` in
+  `.projectdoc-state.json`, or say so in chat.
 - Extract **technical rationale only**.
 - Do not quote the user verbatim beyond a short technical phrase, and never
   reproduce personal content in a file that will be committed.

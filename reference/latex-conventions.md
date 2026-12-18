@@ -1,4 +1,4 @@
-# project-doc: LaTeX Conventions
+# codelore: LaTeX Conventions
 
 ## Escaping (the #1 cause of failed builds)
 

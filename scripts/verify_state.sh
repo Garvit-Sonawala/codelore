@@ -54,6 +54,7 @@ def h(text):
 
 # --- 1. region hashes ------------------------------------------------------
 sources = [os.path.join(docs, "documentation.tex"),
+           os.path.join(docs, "documentation.md"),
            os.path.join(root, "README.md"),
            os.path.join(docs, "README.md")]
 found = {}

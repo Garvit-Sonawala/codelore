@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# tests/run.sh - regression suite for the project-doc scripts.
+# tests/run.sh - regression suite for the codelore scripts.
 #
 # Every case here is a bug that actually shipped, or a safety property that
 # would fail silently. Run it after touching anything in scripts/.
@@ -17,7 +17,7 @@ has()  { printf '%s' "$2" | grep -q -- "$3" && ok "$1" || bad "$1" "expected to 
 hasnt(){ printf '%s' "$2" | grep -q -- "$3" && bad "$1" "should NOT contain: $3" || ok "$1"; }
 code() { [ "$2" = "$3" ] && ok "$1" || bad "$1" "exit $2, expected $3"; }
 
-echo "project-doc regression suite"
+echo "codelore regression suite"
 
 # --- gather_evidence -------------------------------------------------------
 echo "gather_evidence"

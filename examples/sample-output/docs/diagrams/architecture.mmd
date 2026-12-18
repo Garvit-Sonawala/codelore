@@ -1,0 +1,5 @@
+flowchart LR
+  user([User]) -->|check-in link| api[Express API]
+  cron[node-cron job] -->|due habits| api
+  api --> db[(PostgreSQL)]
+  api -->|reminder email| mail[SendGrid]

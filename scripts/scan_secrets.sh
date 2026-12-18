@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# scan_secrets.sh - mandatory pre-write gate for project-doc.
+# scan_secrets.sh - mandatory pre-write gate for codelore.
 #
 # Scans a candidate output file for credential-shaped content BEFORE it is
 # written into a repo that will be committed and pushed.

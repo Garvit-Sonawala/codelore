@@ -1,4 +1,8 @@
-# project-doc: Mining Session Transcripts
+# codelore: Mining Session Transcripts
+
+**This step is opt-in.** Run it only when `config.use_transcripts` is `true` in
+`.projectdoc-state.json`, which the user sets by answering the first-run
+question. Without it the skill still works, with thinner "why" sections.
 
 Session transcripts are the only place the *why* usually survives. Commit
 messages record what changed; transcripts record what was tried, rejected, and

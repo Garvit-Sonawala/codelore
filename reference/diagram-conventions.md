@@ -1,4 +1,4 @@
-# project-doc: Diagram Conventions
+# codelore: Diagram Conventions
 
 ## The one-source rule
 
